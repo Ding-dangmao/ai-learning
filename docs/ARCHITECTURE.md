@@ -136,7 +136,7 @@
 | `.env.local` | study-api 容器 `env_file` / 本地 uvicorn | DB、BookGraph、OpenAI 兼容网关 |
 | 仓库外 secrets | 部署机 | 真实密码、`OPENAI_API_KEY`、`BOOKGRAPH_BRIDGE_KEY` |
 
-`.env` 与 `.env.local` 都被 `.gitignore` 忽略，仓库只留 `.env.example`。
+`.env` 与 `.env.local` 都被 `.gitignore` 忽略，仓库只留 `.env.example` 与 `.env.local.example` 两份模板。
 
 ## 7. 关键设计决策
 

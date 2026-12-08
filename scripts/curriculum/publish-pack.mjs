@@ -7,18 +7,35 @@
  *   node scripts/curriculum/publish-pack.mjs publish <slug>
  *   node scripts/curriculum/publish-pack.mjs archive <slug>
  *
- * Env:
- *   CURRICULUM_PSQL_DOCKER=supabase_db_your-supabase-project-id  (default)
- *   CURRICULUM_PSQL_USER=postgres
+ * Env（二选一，指向 topc_learn 库）:
+ *   CURRICULUM_PSQL_URL=postgresql://user:pwd@host:5432/topc_learn   # 直连 psql（推荐）
+ *   CURRICULUM_PSQL_DOCKER=<container>  CURRICULUM_PSQL_USER=postgres # docker exec 进容器跑 psql
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const DOCKER =
-  process.env.CURRICULUM_PSQL_DOCKER || "supabase_db_your-supabase-project-id";
+const PSQL_URL = process.env.CURRICULUM_PSQL_URL || process.env.STUDY_DATABASE_URL || "";
+const DOCKER = process.env.CURRICULUM_PSQL_DOCKER || "";
 const PGUSER = process.env.CURRICULUM_PSQL_USER || "postgres";
+
+/** psql 调用方式：优先直连 URL，其次 docker exec，都没有就报错退出。 */
+function psqlCommand() {
+  if (PSQL_URL) {
+    return { cmd: "psql", args: [PSQL_URL, "-v", "ON_ERROR_STOP=1"] };
+  }
+  if (DOCKER) {
+    return {
+      cmd: "docker",
+      args: ["exec", "-i", DOCKER, "psql", "-U", PGUSER, "-v", "ON_ERROR_STOP=1"],
+    };
+  }
+  console.error(
+    "需要 CURRICULUM_PSQL_URL（或 STUDY_DATABASE_URL / CURRICULUM_PSQL_DOCKER）指向 topc_learn 库",
+  );
+  process.exit(1);
+}
 
 const PEDAGOGY = new Set(["theory", "pseudocode", "practice", null]);
 const STATUS = new Set(["draft", "published", "archived"]);
@@ -219,11 +236,11 @@ function runPsql(sql) {
     `curriculum-pack-${Date.now()}-${Math.random().toString(16).slice(2)}.sql`,
   );
   fs.writeFileSync(tmp, sql, "utf8");
-  const r = spawnSync(
-    "docker",
-    ["exec", "-i", DOCKER, "psql", "-U", PGUSER, "-v", "ON_ERROR_STOP=1"],
-    { input: fs.readFileSync(tmp), encoding: "utf8" },
-  );
+  const { cmd, args } = psqlCommand();
+  const r = spawnSync(cmd, args, {
+    input: fs.readFileSync(tmp),
+    encoding: "utf8",
+  });
   try {
     fs.unlinkSync(tmp);
   } catch {

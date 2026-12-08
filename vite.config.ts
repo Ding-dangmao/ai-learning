@@ -9,10 +9,6 @@ export default defineConfig(({ mode }) => {
     env.BOOKGRAPH_PROXY_TARGET ||
     env.VITE_BOOKGRAPH_PROXY_TARGET ||
     "http://127.0.0.1:8088";
-  const supabaseTarget =
-    env.SUPABASE_PROXY_TARGET ||
-    env.VITE_SUPABASE_PROXY_TARGET ||
-    "http://127.0.0.1:54321";
   const sandboxTarget =
     env.SANDBOX_PROXY_TARGET ||
     env.VITE_SANDBOX_PROXY_TARGET ||
@@ -23,11 +19,6 @@ export default defineConfig(({ mode }) => {
       target: bookgraphTarget,
       changeOrigin: true,
       rewrite: (p: string) => p.replace(/^\/bg-api/, ""),
-    },
-    "/sb": {
-      target: supabaseTarget,
-      changeOrigin: true,
-      rewrite: (p: string) => p.replace(/^\/sb/, ""),
     },
     "/sandbox-api": {
       target: sandboxTarget,

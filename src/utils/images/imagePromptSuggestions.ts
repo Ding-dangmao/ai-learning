@@ -149,7 +149,7 @@ export function analyzeContentForPrompts(
   // Score each template based on keyword matches
   const templateScores = PROMPT_TEMPLATES.map(template => {
     let score = 0;
-    let matchedKeywords: string[] = [];
+    const matchedKeywords: string[] = [];
 
     template.keywords.forEach(keyword => {
       if (combinedText.includes(keyword)) {

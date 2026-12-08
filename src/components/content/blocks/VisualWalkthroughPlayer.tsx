@@ -70,7 +70,7 @@ function wrapLabel(label: string, maxPerLine: number): string[] {
     for (let i = maxPerLine; i >= Math.floor(maxPerLine * 0.55); i--) {
       const ch = rest[i];
       if (!ch) break;
-      if (/[\s，。、：:；;\/\|·-]/.test(ch)) {
+      if (/[\s，。、：:；;/|·-]/.test(ch)) {
         cut = i + (/\s/.test(ch) ? 0 : 1);
         break;
       }

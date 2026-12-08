@@ -6,7 +6,7 @@
 ## 顶层
 
 ```text
-ai-learning-path-generator/
+ai-learning/
 ├── src/                     前端（Vite + React + TS）
 ├── study-api/               BFF（FastAPI），唯一对外的业务 API
 ├── services/code-sandbox/   文章内代码运行沙箱（独立服务，:5010）
@@ -19,12 +19,14 @@ ai-learning-path-generator/
 ├── public/                  静态资源（图片、视频、favicon）
 ├── .github/workflows/       CI
 ├── index.html               前端入口 HTML
-├── vite.config.ts           构建 + 开发期反代（/bg-api、/sb、/sandbox-api）
+├── vite.config.ts           构建 + 开发期反代（/bg-api、/sandbox-api）
 ├── tailwind.config.ts / postcss.config.js / components.json   CSS 与 shadcn 配置
 ├── tsconfig*.json           TS 配置（app / node 分离）
 ├── eslint.config.js         ESLint
 ├── docker-compose.study.yml 全栈编排（web + api + rest）
 ├── package.json             前端依赖与脚本
+├── .env.example             前端 + compose 插值模板（复制为 .env）
+├── .env.local.example       BFF 运行时模板（复制为 .env.local）
 ├── CLAUDE.md / AGENTS.md    AI 工具协作约定
 └── README.md / LICENSE
 ```

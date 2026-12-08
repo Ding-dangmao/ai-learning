@@ -321,7 +321,7 @@ npm run build && docker compose -f docker-compose.study.yml up -d
 ```
 
 浏览器请求统一带 `/study-api` 前缀（前端 `src/integrations/study-api/client.ts` 固定 `BASE = "/study-api"`）。
-本地 `vite.config.ts` 只反代 `/bg-api`、`/sb`、`/sandbox-api`，
+本地 `vite.config.ts` 只反代 `/bg-api`、`/sandbox-api`，
 因此本地联调 `/study-api` 时需临时加入 Vite `proxy`，或直接走 compose 里的 nginx（`http://127.0.0.1:3333`）。
 
 BFF 关键环境变量：

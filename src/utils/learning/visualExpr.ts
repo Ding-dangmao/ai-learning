@@ -136,7 +136,7 @@ class Parser {
   }
 
   private parseCompare(): ExprValue {
-    let left = this.parseAdd();
+    const left = this.parseAdd();
     const t = this.peek();
     if (t?.t === "op" && ["<", ">", "<=", ">=", "==", "!="].includes(t.v)) {
       const op = this.take().v;

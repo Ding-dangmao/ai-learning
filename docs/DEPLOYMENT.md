@@ -37,7 +37,11 @@ STUDY_LEGACY_DATABASE_URL=postgresql://<db_user>:<pwd>@host.docker.internal:5432
 
 ### 2.2 准备 `.env.local`（BFF）
 
-被 compose 以 `env_file` 注入，变量清单见 [`DEVELOPMENT.md`](DEVELOPMENT.md) 第 3.2 节。最低要求：
+```bash
+cp .env.local.example .env.local
+```
+
+被 compose 以 `env_file` 注入，变量清单见 [`DEVELOPMENT.md`](DEVELOPMENT.md) 第 3.2 节。最低要求（容器内地址由 compose 覆盖为 `host.docker.internal` / `study-rest`）：
 
 ```bash
 STUDY_DATABASE_URL=...

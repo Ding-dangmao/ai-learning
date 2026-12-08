@@ -5,8 +5,8 @@
  */
 import { spawnSync } from "node:child_process";
 
-const DOCKER =
-  process.env.CURRICULUM_PSQL_DOCKER || "supabase_db_your-supabase-project-id";
+const PSQL_URL = process.env.CURRICULUM_PSQL_URL || process.env.STUDY_DATABASE_URL || "";
+const DOCKER = process.env.CURRICULUM_PSQL_DOCKER || "";
 const PGUSER = process.env.CURRICULUM_PSQL_USER || "postgres";
 
 const STEPS = [
@@ -156,11 +156,22 @@ WHERE n.track_id = t.id AND t.slug = 'redis-byor' AND n.order_index = ${s.i};`);
 parts.push("COMMIT;");
 
 const sql = parts.join("\n");
-const r = spawnSync(
-  "docker",
-  ["exec", "-i", DOCKER, "psql", "-U", PGUSER, "-v", "ON_ERROR_STOP=1"],
-  { input: sql, encoding: "utf8" },
-);
+function psqlCommand() {
+  if (PSQL_URL) return { cmd: "psql", args: [PSQL_URL, "-v", "ON_ERROR_STOP=1"] };
+  if (DOCKER) {
+    return {
+      cmd: "docker",
+      args: ["exec", "-i", DOCKER, "psql", "-U", PGUSER, "-v", "ON_ERROR_STOP=1"],
+    };
+  }
+  console.error(
+    "需要 CURRICULUM_PSQL_URL（或 STUDY_DATABASE_URL / CURRICULUM_PSQL_DOCKER）指向 topc_learn 库",
+  );
+  process.exit(1);
+}
+
+const { cmd, args } = psqlCommand();
+const r = spawnSync(cmd, args, { input: sql, encoding: "utf8" });
 process.stdout.write(r.stdout || "");
 process.stderr.write(r.stderr || "");
 if (r.status !== 0) process.exit(r.status || 1);

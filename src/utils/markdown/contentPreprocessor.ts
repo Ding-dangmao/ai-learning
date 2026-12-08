@@ -560,7 +560,7 @@ export function preprocessContentForCodeBlocks(content: string): string {
 
       const codeText = match[1] || match[0];
       let startIndex = match.index;
-      let endIndex = startIndex + match[0].length;
+      const endIndex = startIndex + match[0].length;
 
       if (codePattern.contextBefore) {
         const beforeText = processed.substring(
@@ -883,7 +883,7 @@ export function preprocessCustomBlocks(content: string): string {
   }
 
   // Quizzes first (tolerant); then other ::: blocks with classic fence form.
-  let next = normalizeInlineQuizBlocks(content);
+  const next = normalizeInlineQuizBlocks(content);
 
   const blockPattern =
     /^:::\s*(key-idea|checkpoint|deep-dive|summary|visual-explainer)[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*:::[ \t]*$/gm;

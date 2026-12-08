@@ -11,7 +11,7 @@ export const useRealtimeUpdates = (
   _setGeneratedSteps: React.Dispatch<React.SetStateAction<number>>,
   _setGeneratingContent: React.Dispatch<React.SetStateAction<boolean>>,
   generatedSteps: number,
-  fetchLearningSteps: Function,
+  fetchLearningSteps: () => void | Promise<void>,
   totalSteps?: number,
 ) => {
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);

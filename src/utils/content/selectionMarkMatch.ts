@@ -113,7 +113,7 @@ export function findPlainInProjected(
   if (!needle || !plain) return null;
 
   // Exact contiguous match in projected plain
-  let start = plain.indexOf(needle);
+  const start = plain.indexOf(needle);
   if (start >= 0) {
     const end = start + needle.length;
     if (start >= indexMap.length) return null;

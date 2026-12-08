@@ -32,7 +32,7 @@ export function parseTrackDescription(raw: string): ParsedTrackIntro {
   const hasMarkers =
     /【整体前置】/.test(text) ||
     /【各节点/.test(text) ||
-    /(^|\n)\s*\d+\.\s+.+\n\s*[·•\-]\s*学到/.test(text);
+    /(^|\n)\s*\d+\.\s+.+\n\s*[·•-]\s*学到/.test(text);
 
   if (!hasMarkers) {
     return { meta: [], nodes: [], structured: false, plain: text };
@@ -78,7 +78,7 @@ export function parseTrackDescription(raw: string): ParsedTrackIntro {
       continue;
     }
 
-    const field = trimmed.match(/^[·•\-]\s*(学到|前置|深度)\s*[：:]\s*(.+)$/);
+    const field = trimmed.match(/^[·•-]\s*(学到|前置|深度)\s*[：:]\s*(.+)$/);
     if (field && current) {
       const key = field[1];
       const val = field[2];

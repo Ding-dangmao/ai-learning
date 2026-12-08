@@ -20,15 +20,16 @@
 
 ```bash
 npm install
-cp .env.example .env          # 只需改代理目标
+cp .env.example .env                 # 前端 + compose 插值
+cp .env.local.example .env.local     # BFF 运行时
 npm run dev                   # :3333
 
 # 另开一个终端
 cd study-api
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# 按第 3.2 节创建 study-api/.env.local
-uvicorn app.main:app --reload --host 0.0.0.0 --port 3340
+# 按第 3.2 节填好仓库根目录的 .env.local
+uvicorn app.main:app --reload --host 0.0.0.0 --port 3340 --env-file ../.env.local
 ```
 
 Vite 不代理 `/study-api`（前端代码直接请求相对路径），本地需要让浏览器能到达 3340。两种做法：
@@ -54,9 +55,7 @@ curl http://127.0.0.1:3333/ && curl http://127.0.0.1:3340/health
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `VITE_SUPABASE_URL` | `/sb` | 同源前缀，交给 Vite/nginx 反代 |
 | `VITE_SUPABASE_ANON_KEY` | — | PostgREST 兼容入口的 anon key |
-| `SUPABASE_PROXY_TARGET` | `http://127.0.0.1:54321` | `/sb` 反代目标 |
 | `BOOKGRAPH_PROXY_TARGET` | `http://127.0.0.1:8088` | `/bg-api` 反代目标 |
 | `VITE_BOOKGRAPH_API_BASE` | `/bg-api` | 前端拼接 BookGraph 请求用 |
 | `SANDBOX_PROXY_TARGET` | `http://127.0.0.1:5010` | `/sandbox-api` 反代目标 |
@@ -73,7 +72,7 @@ curl http://127.0.0.1:3333/ && curl http://127.0.0.1:3340/health
 | `VITE_LITTLE_TUTOR_CHIPS` | 划词小导师快捷问句 |
 | `VITE_ENABLE_CODE_SANDBOX` | 代码块「运行」按钮 |
 
-### 3.2 BFF（`.env.local`）
+### 3.2 BFF（`.env.local`，模板 `.env.local.example`）
 
 | 变量 | 必填 | 说明 |
 |---|---|---|
@@ -87,7 +86,12 @@ curl http://127.0.0.1:3333/ && curl http://127.0.0.1:3340/health
 | `OPENAI_BASE_URL` | 否 | 默认官方；自建网关填根路径（含 `/v1`） |
 | `OPENAI_MODEL` / `OPENAI_MODEL_OUTLINE` / `OPENAI_MODEL_REASON` | 否 | 默认模型、大纲模型、推理模型 |
 
-完整示例见 `.env.example` 的注释段。**任何 real secret 都不要提交**。
+compose 会用 `.env` 里的同名变量覆盖容器内的 `STUDY_DATABASE_URL` / `STUDY_LEGACY_DATABASE_URL`，
+并把 `PGRST_URL`、`TOPC_AUTH_ME_URL`、`BOOKGRAPH_BASE_URL` 默认指向容器可达地址；
+`.env.local` 里的值主要服务本机 `uvicorn`。
+
+两份模板：`.env.example`（前端 + compose 插值）、`.env.local.example`（BFF 运行时）。
+**任何 real secret 都不要提交**。
 
 ## 4. 代码约定
 

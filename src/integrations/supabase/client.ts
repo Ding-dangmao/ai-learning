@@ -7,7 +7,11 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 import { loadStoredSession } from "@/integrations/topc-auth/client";
 
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+// 仅作为 supabase-js 的占位 key：BFF 不校验 apikey，真正的鉴权走 TOPC token。
+// 缺配置时用占位串兜底，避免整站白屏。
+const SUPABASE_ANON_KEY =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ||
+  "study-bff-anon-placeholder";
 
 /** BFF base — supabase-js will append /rest/v1 and /functions/v1. */
 function resolveStudyPgUrl(): string {
@@ -18,12 +22,6 @@ function resolveStudyPgUrl(): string {
 }
 
 const STUDY_PG_URL = resolveStudyPgUrl();
-
-if (!SUPABASE_ANON_KEY) {
-  throw new Error(
-    "Missing VITE_SUPABASE_ANON_KEY (used only as client placeholder; server holds service role).",
-  );
-}
 
 function studyFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const headers = new Headers(init?.headers || {});

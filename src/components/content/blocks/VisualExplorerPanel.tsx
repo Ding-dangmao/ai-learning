@@ -333,7 +333,7 @@ export function VisualExplorerPanel({ explorer }: Props) {
                   role="switch"
                   aria-checked={on}
                   onClick={() =>
-                    setValues((v) => ({ ...v, [p.id]: !Boolean(v[p.id]) }))
+                    setValues((v) => ({ ...v, [p.id]: !v[p.id] }))
                   }
                   className={[
                     "relative w-10 h-6 rounded-full transition-colors",

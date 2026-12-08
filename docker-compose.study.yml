@@ -35,8 +35,9 @@ services:
     environment:
       STUDY_DATABASE_URL: ${STUDY_DATABASE_URL:?set STUDY_DATABASE_URL in .env}
       STUDY_LEGACY_DATABASE_URL: ${STUDY_LEGACY_DATABASE_URL:?set STUDY_LEGACY_DATABASE_URL in .env}
-      TOPC_AUTH_ME_URL: http://host.docker.internal:8088/api/auth/me
-      PGRST_URL: http://study-rest:3000
+      TOPC_AUTH_ME_URL: ${TOPC_AUTH_ME_URL:-http://host.docker.internal:8088/api/auth/me}
+      BOOKGRAPH_BASE_URL: ${BOOKGRAPH_BASE_URL:-http://host.docker.internal:8088}
+      PGRST_URL: ${PGRST_URL:-http://study-rest:3000}
     ports:
       - "3340:3340"
     extra_hosts:

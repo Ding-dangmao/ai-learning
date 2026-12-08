@@ -27,7 +27,7 @@ study-api（FastAPI BFF，:3340）
 
 - 鉴权：BFF 把 token 转发到 BookGraph `GET /api/auth/me` 校验（`TOPC_AUTH_ME_URL`）。
 - **Supabase Edge Functions 已下线**，生成逻辑由 `study-api/app/edge_bridge.py` 承接；原 Edge 实现在 `archive/edge-functions/` 存档，`supabase/migrations/` 为建表来源。
-- 前端开发环境下 `/bg-api`、`/sb`、`/sandbox-api` 由 Vite 反代；生产由 nginx 反代（见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)）。
+- 前端开发环境下 `/bg-api`、`/sandbox-api` 由 Vite 反代；生产由 nginx 反代（见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)）。
 
 详细的请求链路、模块划分与端口见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)，完整目录清单见 [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md)。
 
@@ -102,8 +102,9 @@ docs/                    架构 / 接口 / 开发 / 部署 / 专题文档
 
 ```bash
 npm install
-cp .env.example .env          # 按需修改
-npm run dev                   # http://localhost:3333
+cp .env.example .env                    # 前端 + compose 插值
+cp .env.local.example .env.local        # BFF 运行时（OpenAI / BookGraph / DB）
+npm run dev                             # http://localhost:3333
 ```
 
 Vite 开发代理（`vite.config.ts`）：
@@ -111,7 +112,6 @@ Vite 开发代理（`vite.config.ts`）：
 | 前缀 | 目标 | 用途 |
 |---|---|---|
 | `/bg-api` | `BOOKGRAPH_PROXY_TARGET`（默认 `http://127.0.0.1:8088`） | BookGraph |
-| `/sb` | `SUPABASE_PROXY_TARGET`（默认 `http://127.0.0.1:54321`） | PostgREST/Kong 兼容入口 |
 | `/sandbox-api` | `SANDBOX_PROXY_TARGET`（默认 `http://127.0.0.1:5010`） | 代码沙箱（转发到 `/api`） |
 
 ### 3. BFF
@@ -120,11 +120,11 @@ Vite 开发代理（`vite.config.ts`）：
 cd study-api
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 3340
+uvicorn app.main:app --host 0.0.0.0 --port 3340 --env-file ../.env.local
 curl http://127.0.0.1:3340/health   # {"status":"ok"}
 ```
 
-必需环境变量（放 `.env.local`，见 `.env.example`）：
+必需环境变量（放仓库根目录的 `.env.local`，模板见 `.env.local.example`）：
 
 | 变量 | 说明 |
 |---|---|

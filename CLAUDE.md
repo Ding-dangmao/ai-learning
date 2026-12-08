@@ -160,28 +160,37 @@ async def _my_feature(body: dict[str, Any], user: UserCtx) -> Response:
 
 - **Tailwind classes only**. No inline styles. No CSS-in-JS. No CSS modules.
 - **Responsive**: mobile-first. Base classes are for mobile, add `sm:`, `md:`, `lg:` for larger screens.
-- **Dark mode**: ready via `next-themes`. Use Tailwind's `dark:` prefix when relevant.
+- **Dark mode**: `html.dark` + Tailwind `dark:` 前缀（见 `src/styles/ui-themes.css`），无第三方主题库。
 - **Icons**: Lucide React only. Import individual icons: `import { Loader2 } from "lucide-react";`
 - **Brand gradient**: `bg-gradient-to-r from-[#6654f5] via-[#ca5a8b] to-[#f2b347]` -- the project signature. Use for CTAs and headline accents. (Note: `ca5a8b` is the in-app stop; the static brand reference is `b84d8f`.)
 
 ### Form Pattern
 
-```typescript
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+仓库没有引入表单库（react-hook-form / zod 已移除）：受控组件 + 本地 `useState` 校验，
+提交时调用 `src/utils/` 里的请求函数，失败用 toast 提示。
 
-const schema = z.object({
-  topic: z.string().min(1, "Required"),
-  level: z.enum(["beginner", "intermediate", "advanced"]),
-});
-
-type FormData = z.infer<typeof schema>;
-
+```tsx
 function MyForm() {
-  const form = useForm<FormData>({ resolver: zodResolver(schema) });
-  const onSubmit = (data: FormData) => { /* ... */ };
-  return <form onSubmit={form.handleSubmit(onSubmit)}>...</form>;
+  const [topic, setTopic] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!topic.trim()) {
+      setError("Required");
+      return;
+    }
+    setError(null);
+    await createPath({ topic });
+  };
+
+  return (
+    <form onSubmit={onSubmit}>
+      <input value={topic} onChange={(e) => setTopic(e.target.value)} />
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      <button type="submit">Submit</button>
+    </form>
+  );
 }
 ```
 
@@ -194,7 +203,6 @@ Two separate environments:
 只有 `VITE_` 前缀会进浏览器：
 
 ```bash
-VITE_SUPABASE_URL=/sb
 VITE_SUPABASE_ANON_KEY=your-anon-key
 BOOKGRAPH_PROXY_TARGET=http://127.0.0.1:8088
 SANDBOX_PROXY_TARGET=http://127.0.0.1:5010
