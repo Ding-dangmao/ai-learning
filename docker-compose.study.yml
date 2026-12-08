@@ -1,0 +1,71 @@
+# TOPC 全链路学习
+# - topc_learn (1Panel Postgres) = study data
+# - study-rest (PostgREST) serves topc_learn
+# - study-api BFF: TOPC auth → PostgREST / egg / profiles
+# FE never talks to DB.
+services:
+  study-rest:
+    image: postgrest/postgrest:v12.2.8
+    container_name: topc-study-rest
+    restart: unless-stopped
+    environment:
+      PGRST_DB_URI: ${PGRST_DB_URI:?set PGRST_DB_URI in .env}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: study_rest
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+      PGRST_SERVER_PORT: "3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+
+  study-api:
+    build:
+      context: ./study-api
+    container_name: topc-study-api
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      STUDY_DATABASE_URL: ${STUDY_DATABASE_URL:?set STUDY_DATABASE_URL in .env}
+      STUDY_LEGACY_DATABASE_URL: ${STUDY_LEGACY_DATABASE_URL:?set STUDY_LEGACY_DATABASE_URL in .env}
+      TOPC_AUTH_ME_URL: http://host.docker.internal:8088/api/auth/me
+      PGRST_URL: http://study-rest:3000
+    ports:
+      - "3340:3340"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - study-rest
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3340/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  study-web:
+    image: nginx:1.27-alpine
+    container_name: topc-study-web
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx-study.conf:/etc/nginx/nginx.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - study-api
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3333/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

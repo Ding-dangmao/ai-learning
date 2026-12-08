@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/brand-logo.png">
+    <link rel="apple-touch-icon" href="/images/brand-logo.png">
+    <title>TOPC全链路辅助学习</title>
+    <!-- Keep font CSS async so first paint is not blocked by Google Fonts (slow on public CN). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Nunito:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Nunito:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet"></noscript>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('topc-reading-font');
+          var p = raw ? (JSON.parse(raw) || {}) : {};
+          var families = {
+            sans: '"Poppins", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+            serif: '"Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", serif',
+            song: '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif',
+            mono: '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
+          };
+          var sizes = { sm: '1rem', md: '1.125rem', lg: '1.25rem', xl: '1.375rem' };
+          var lines = { tight: '1.55', normal: '1.8', loose: '2.05' };
+          var papers = {
+            paper: { bg: '#F7F1E8', fg: '#2C2825', muted: '#6B635B', border: '#E4D8C8', page: '#EFE6DA' },
+            white: { bg: '#FFFFFF', fg: '#1F2937', muted: '#6B7280', border: '#E5E7EB', page: '#F3F4F6' },
+            mist: { bg: '#EEF2F6', fg: '#1E293B', muted: '#64748B', border: '#D5DEE8', page: '#E2E8F0' },
+            sage: { bg: '#EAF2EA', fg: '#1F2A1F', muted: '#5B6B5B', border: '#CDDCCD', page: '#DDE8DD' },
+            sepia: { bg: '#F3E6D0', fg: '#3B2F22', muted: '#7A654E', border: '#E0CBA8', page: '#E8D7B8' },
+            night: { bg: '#1C2128', fg: '#E6EDF3', muted: '#9DA7B3', border: '#30363D', page: '#12151A' }
+          };
+          var paper = papers[p.paper] || papers.paper;
+          var root = document.documentElement;
+          if (families[p.family]) root.style.setProperty('--article-font-family', families[p.family]);
+          if (sizes[p.size]) root.style.setProperty('--article-font-size', sizes[p.size]);
+          if (lines[p.lineHeight]) root.style.setProperty('--article-line-height', lines[p.lineHeight]);
+          root.style.setProperty('--article-bg', paper.bg);
+          root.style.setProperty('--article-fg', paper.fg);
+          root.style.setProperty('--article-muted', paper.muted);
+          root.style.setProperty('--article-border', paper.border);
+          root.style.setProperty('--article-page-bg', paper.page);
+          root.setAttribute('data-reading-paper', p.paper || 'paper');
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          var key = 'topc-ui-theme';
+          var allowed = ['modern', 'reading', 'docs', 'geek', 'magazine', 'vibrant'];
+          var theme = localStorage.getItem(key) || 'modern';
+          if (allowed.indexOf(theme) === -1) theme = 'modern';
+          document.documentElement.setAttribute('data-ui-theme', theme);
+          if (theme === 'geek') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Critical first-paint CSS to avoid UA defaults and font flashes */
+      html, body { height: 100%; }
+      body { margin: 0; background: #ffffff; color: #0b0c18; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 300; }
+      html[data-ui-theme="geek"] body { background: #16171d; color: #ededed; }
+      #root, #portal-root { isolation: isolate; }
+    </style>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="TOPC全链路辅助学习">
+    <meta name="description" content="TOPC全链路辅助学习：用 AI 为任意主题生成个性化、项目制学习路径，并提供自适应辅导与进度追踪。">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/Ding-dangmao/ai-learning">
+    <meta property="og:title" content="TOPC全链路辅助学习">
+    <meta property="og:description" content="TOPC全链路辅助学习：用 AI 为任意主题生成个性化、项目制学习路径，并提供自适应辅导与进度追踪。">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://github.com/Ding-dangmao/ai-learning">
+    <meta property="twitter:title" content="TOPC全链路辅助学习">
+    <meta property="twitter:description" content="TOPC全链路辅助学习：用 AI 为任意主题生成个性化、项目制学习路径，并提供自适应辅导与进度追踪。">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1E4B8C">
+</head>
+<body>
+    <div id="root"></div>
+    <div id="portal-root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

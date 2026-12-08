@@ -1,0 +1,129 @@
+
+@import './content-styles.css';
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Selection-ask: code box hit by user selection */
+.article-code-block.article-code-block--selected {
+  outline: 2px solid rgba(56, 189, 248, 0.95);
+  outline-offset: 3px;
+  border-radius: 0.85rem;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+}
+
+/* Language tag for code blocks */
+.language-tag {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  font-size: 0.7rem;
+  background-color: rgba(26, 26, 26, 0.8);
+  color: white;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0 0 4px 4px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  font-family: monospace;
+}
+
+/* Margin notes */
+.margin-notes-column {
+  width: 200px;
+  position: absolute;
+  right: -240px;
+  top: 0;
+}
+
+.margin-note {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #6D42EF;
+  background-color: rgba(109, 66, 239, 0.05);
+  border-left: 2px solid #6D42EF;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.margin-note-connector {
+  position: absolute;
+  height: 1px;
+  background-color: rgba(109, 66, 239, 0.4);
+  transform-origin: left center;
+}
+
+/* Text to Speech Player */
+.text-to-speech-player {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.text-to-speech-player:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Make the content formatting consistent */
+.prose h1, .prose h2, .prose h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  text-indent: 2em;
+}
+
+.prose p:has(img),
+.prose p:has(picture),
+.prose p:has(video),
+.prose p:has(pre),
+.prose p:has(table),
+.prose p:has(.katex-display) {
+  text-indent: 0;
+}
+
+.prose-p:last-child {
+  margin-bottom: 0;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(90deg, #6D42EF, #B042EF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* KaTeX math in tutorial body */
+.content-area .katex {
+  font-size: 1.05em;
+}
+.content-area .katex-display {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.content-area .katex-display > .katex {
+  white-space: nowrap;
+}
+

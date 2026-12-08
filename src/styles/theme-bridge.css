@@ -1,0 +1,110 @@
+/* Bridge leftover hardcoded light surfaces so theme switches are actually visible.
+   Prefer semantic tokens in new code; this covers legacy bg-white / gray pages. */
+
+html[data-ui-theme] body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Dark geek: remap common light utilities onto elevated charcoal panels */
+html[data-ui-theme="geek"] .bg-white,
+html[data-ui-theme="geek"] .bg-white\/60,
+html[data-ui-theme="geek"] .bg-white\/80,
+html[data-ui-theme="geek"] .bg-white\/90,
+html[data-ui-theme="geek"] .bg-gray-50,
+html[data-ui-theme="geek"] .bg-gray-100,
+html[data-ui-theme="geek"] .from-white,
+html[data-ui-theme="geek"] .to-gray-50 {
+  background-color: hsl(var(--card)) !important;
+  background-image: none !important;
+  border-color: hsl(var(--border));
+  color: hsl(var(--card-foreground));
+}
+
+html[data-ui-theme="geek"] .stack-page {
+  background:
+    radial-gradient(1000px 420px at 12% -8%, rgba(0, 112, 243, 0.2), transparent 55%),
+    radial-gradient(900px 380px at 88% 0%, rgba(139, 92, 246, 0.14), transparent 50%),
+    #16171d;
+}
+
+html[data-ui-theme="geek"] .stack-card,
+html[data-ui-theme="geek"] .stack-panel,
+html[data-ui-theme="geek"] .stack-toolbar {
+  background: rgba(36, 38, 48, 0.96);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 36px -20px rgba(0, 0, 0, 0.55);
+}
+
+html[data-ui-theme="geek"] .text-gray-400,
+html[data-ui-theme="geek"] .text-gray-500,
+html[data-ui-theme="geek"] .text-gray-600,
+html[data-ui-theme="geek"] .text-\[\#0b0c18\] {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+html[data-ui-theme="geek"] .border-gray-100,
+html[data-ui-theme="geek"] .border-gray-200 {
+  border-color: hsl(var(--border)) !important;
+}
+
+html[data-ui-theme="geek"] .glass-card {
+  background-color: hsl(var(--card) / 0.9) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Reading: paper page + softer cards */
+html[data-ui-theme="reading"] .stack-card,
+html[data-ui-theme="reading"] .stack-panel,
+html[data-ui-theme="reading"] .stack-toolbar {
+  box-shadow: none;
+  border: 1px solid hsl(var(--border));
+}
+
+html[data-ui-theme="reading"] h1,
+html[data-ui-theme="reading"] h2,
+html[data-ui-theme="reading"] .stack-section-title {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Docs: sharper corners, stronger orange CTAs already via tokens */
+html[data-ui-theme="docs"] .stack-card,
+html[data-ui-theme="docs"] .stack-panel {
+  border: 1px solid hsl(var(--border));
+  box-shadow: none;
+}
+
+/* Magazine: bigger type / airier */
+html[data-ui-theme="magazine"] h1 {
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+html[data-ui-theme="magazine"] .stack-card {
+  border: none;
+}
+
+/* Vibrant: playful chunky shadow already via --stack-shadow */
+html[data-ui-theme="vibrant"] .stack-action-primary,
+html[data-ui-theme="vibrant"] button.brand-gradient {
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-primary) 55%, #000);
+}
+
+html[data-ui-theme="vibrant"] .stack-action-primary:active,
+html[data-ui-theme="vibrant"] button.brand-gradient:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--brand-primary) 55%, #000);
+}
+
+/* Hardcoded brand hex → current theme primary/accent (legacy pages) */
+html[data-ui-theme]:not([data-ui-theme="modern"]) .text-\[\#1E4B8C\] {
+  color: var(--brand-primary) !important;
+}
+
+html[data-ui-theme]:not([data-ui-theme="modern"]) .text-\[\#4FA3D9\] {
+  color: var(--brand-accent) !important;
+}
+
+html[data-ui-theme]:not([data-ui-theme="modern"]) .border-\[\#1E4B8C\] {
+  border-color: var(--brand-primary) !important;
+}

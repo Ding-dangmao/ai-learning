@@ -1,0 +1,275 @@
+import { supabase } from "@/integrations/supabase/client";
+import { requireCurrentUserId } from "@/integrations/topc-auth/currentUser";
+import { Step } from "@/components/learning/LearningStep";
+import { getAiLanguagePayload } from "@/i18n/aiLanguage";
+
+interface LearningPathData {
+  id: string;
+  topic: string;
+  is_approved: boolean;
+}
+
+// Generate a learning plan for a given topic
+export const generateLearningPlan = async (topic: string): Promise<Step[]> => {
+  // Check if user is authenticated
+  const userId = requireCurrentUserId();
+  
+  // Check if a learning path already exists for this topic for the current user
+  const { data: existingPaths, error: pathError } = await supabase
+    .from('learning_paths')
+    .select('id, topic, is_approved')
+    .eq('topic', topic)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(1);
+  
+  if (pathError) {
+    console.error("Error checking existing paths:", pathError);
+    throw new Error("Failed to check existing learning paths");
+  }
+  
+  let pathId: string;
+  
+  // If a path already exists, use it, otherwise create a new one
+  if (existingPaths && existingPaths.length > 0) {
+    pathId = existingPaths[0].id;
+    console.log("Found existing learning path:", pathId);
+    
+    // Check if the path already has steps
+    const { data: existingSteps, error: stepsError } = await supabase
+      .from('learning_steps')
+      .select('id, title, content, order_index')
+      .eq('path_id', pathId)
+      .order('order_index');
+      
+    if (stepsError) {
+      console.error("Error checking existing steps:", stepsError);
+      throw new Error("Failed to check existing learning steps");
+    }
+    
+    // If steps exist, return them
+    if (existingSteps && existingSteps.length > 0) {
+      console.log(`Found ${existingSteps.length} existing steps for path ${pathId}`);
+
+      // Only after outline approval — do not pre-generate bodies on plan page.
+      if (existingPaths[0].is_approved) {
+        startBackgroundContentGeneration(
+          existingSteps.map((step) => ({
+            id: step.id,
+            title: step.title,
+            description: step.content || "",
+          })),
+          topic,
+          pathId,
+        );
+      }
+
+      return existingSteps.map((step) => ({
+        id: step.id,
+        title: step.title,
+        description: step.content || "",
+      }));
+    }
+  } else {
+    // Create a new learning path
+    console.log("Creating new learning path for topic:", topic);
+    const { data: newPath, error: createError } = await supabase
+      .from('learning_paths')
+      .insert({
+        topic,
+        user_id: userId,
+        is_approved: false
+      })
+      .select();
+      
+    if (createError || !newPath || newPath.length === 0) {
+      console.error("Error creating new learning path:", createError);
+      throw new Error("Failed to create learning path");
+    }
+    
+    pathId = newPath[0].id;
+    console.log("New learning path created:", pathId);
+  }
+  
+  // Now generate the learning plan steps using AI
+  try {
+    console.log("Calling edge function to generate learning plan");
+    
+    // Call the edge function to generate a learning plan
+    const response = await supabase.functions.invoke('generate-learning-content', {
+      body: {
+        topic,
+        generatePlan: true,
+        ...getAiLanguagePayload(),
+      }
+    });
+    
+    if (response.error) {
+      console.error("Edge function error:", response.error);
+      throw new Error("Failed to generate learning plan using AI");
+    }
+    
+    const data = response.data;
+    
+    if (!data || !data.steps || !Array.isArray(data.steps)) {
+      console.error("Invalid response format:", data);
+      throw new Error("Invalid learning plan generated");
+    }
+    
+    console.log(`Generated ${data.steps.length} steps for learning plan`);
+    
+    const steps: Step[] = [];
+    
+    // Insert the AI-generated steps into the database
+    // Fix: Ensure we're using the user's auth token, not the anonymous token
+    for (let i = 0; i < data.steps.length; i++) {
+      const step = data.steps[i];
+      
+      if (!step.title || !step.description) {
+        console.warn(`Step ${i} is missing title or description, skipping`);
+        continue;
+      }
+      
+      const { data: stepData, error: stepError } = await supabase
+        .from('learning_steps')
+        .insert({
+          title: step.title,
+          content: step.description,
+          path_id: pathId,
+          order_index: i,
+          completed: false
+        })
+        .select();
+        
+      if (stepError || !stepData || stepData.length === 0) {
+        console.error(`Error creating step ${i}:`, stepError);
+        // Continue with other steps even if one fails
+        continue;
+      }
+      
+      steps.push({
+        id: stepData[0].id,
+        title: stepData[0].title,
+        description: stepData[0].content || ""
+      });
+    }
+    
+    if (steps.length === 0) {
+      throw new Error("No learning steps were created");
+    }
+    
+    console.log(`Successfully created ${steps.length} learning steps`);
+    
+    // No need to start background generation here - it will start after plan approval
+    
+    return steps;
+  } catch (error) {
+    console.error("Error generating learning plan:", error);
+    throw new Error("Failed to generate learning plan");
+  }
+};
+
+const generateStepContentWithRetry = async (
+  step: Step, 
+  topic: string, 
+  maxRetries: number = 2,
+  retryDelay: number = 3000
+): Promise<string | null> => {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await generateStepContent(step, topic, true);
+    } catch (error) {
+      if (attempt === maxRetries) {
+        console.error(`Failed to generate content for step "${step.title}" after ${maxRetries + 1} attempts`);
+        return null;
+      }
+      await new Promise(resolve => setTimeout(resolve, retryDelay * (attempt + 1)));
+    }
+  }
+  return null;
+};
+
+const startBackgroundContentGeneration = async (steps: Step[], topic: string, pathId: string) => {
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i];
+    
+    try {
+      const { data, error } = await supabase
+        .from('learning_steps')
+        .select('detailed_content')
+        .eq('id', step.id)
+        .single();
+        
+      if (error) continue;
+      
+      if (!data.detailed_content) {
+        generateStepContentWithRetry(step, topic)
+          .catch(() => {
+            // Error already logged in retry function
+          });
+        
+        await new Promise(resolve => setTimeout(resolve, 1500));
+      }
+    } catch (error) {
+      // Continue with other steps even if one fails
+    }
+  }
+};
+
+// Generate detailed content for a learning step using the edge function
+export const generateStepContent = async (step: Step, topic: string, silent = false): Promise<string> => {
+  if (!step || !step.id || !topic) {
+    console.error("Missing required parameters for content generation:", { step, topic });
+    throw new Error("Missing required parameters for content generation");
+  }
+
+  try {
+    // Get the learning path ID for this step
+    const { data: stepData, error: fetchError } = await supabase
+      .from('learning_steps')
+      .select('path_id, order_index, detailed_content')
+      .eq('id', step.id)
+      .single();
+      
+    if (fetchError) {
+      console.error("Error fetching step:", fetchError);
+      throw new Error("Failed to fetch step data");
+    }
+    
+    // If detailed content already exists, return it
+    if (stepData.detailed_content) {
+      return stepData.detailed_content;
+    }
+    
+    try {
+      const response = await supabase.functions.invoke('generate-learning-content', {
+        body: {
+          stepId: step.id,
+          topic,
+          title: step.title,
+          stepNumber: stepData.order_index + 1,
+          totalSteps: 10,
+          silent,
+          ...getAiLanguagePayload(),
+        }
+      });
+      
+      if (response.error) {
+        throw new Error(`Edge function error: ${response.error.message || 'Unknown error'}`);
+      }
+      
+      const data = response.data;
+      
+      if (!data || !data.content) {
+        throw new Error("Invalid content format returned");
+      }
+      
+      return data.content;
+    } catch (error) {
+      throw error instanceof Error ? error : new Error("Failed to call the content generation service");
+    }
+  } catch (error) {
+    console.error("Error generating step content:", error);
+    throw new Error("Failed to generate content for this step");
+  }
+};

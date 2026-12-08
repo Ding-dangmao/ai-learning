@@ -1,0 +1,51 @@
+{
+  "$schema_note": "Copy this file. Set status to draft in the pack; use curriculum:publish to go live.",
+  "track": {
+    "slug": "example-echo-server",
+    "title": "示例：最小 Echo 服务",
+    "subtitle": "内容包上推演示轨（勿长期 published）",
+    "description": "演示学习规划内容包字段。上推后前端无需改动即可出现在 /curriculum。",
+    "objective": "理解套接字监听与回显的最小闭环。",
+    "difficulty": "beginner",
+    "estimated_hours": 3,
+    "cover_emoji": "📡",
+    "sort_order": 90,
+    "status": "draft",
+    "pedagogy": null,
+    "pedagogy_options": []
+  },
+  "nodes": [
+    {
+      "title": "TCP 回显通路",
+      "description": "本机回环上跑通 echo。",
+      "objective": "写出可运行的最小 TCP echo 客户端/服务端思路。",
+      "tip": "先 listen/accept，再谈协议。",
+      "prereqs": [
+        {
+          "title": "套接字基础教程",
+          "summary": "socket / bind / listen / accept。",
+          "topic_prompt": "写一节面向实现的套接字入门教程：阻塞 I/O 下的最小 TCP echo，讲清常见错误。",
+          "knowledge_outline": ["socket API", "回环地址", "错误处理"],
+          "estimated_minutes": 30,
+          "source_refs": []
+        }
+      ]
+    },
+    {
+      "title": "验收与日志",
+      "description": "用 curl/nc 验收并记日志。",
+      "objective": "能列出 3 条验收用例并解释失败现象。",
+      "tip": "验收清单写进 README。",
+      "prereqs": [
+        {
+          "title": "联调与验收",
+          "summary": "如何系统化验收小网络服务。",
+          "topic_prompt": "如何为迷你 TCP 服务设计验收用例与访问日志：面向初学者的短教程。",
+          "knowledge_outline": ["验收清单", "日志字段", "优雅退出"],
+          "estimated_minutes": 20,
+          "source_refs": []
+        }
+      ]
+    }
+  ]
+}

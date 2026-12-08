@@ -1,0 +1,125 @@
+/* Full-stack showcase language: soft cards, rounded chips, flat surfaces.
+   Colors / radius / surfaces follow active data-ui-theme tokens. */
+
+@layer components {
+  .stack-page {
+    @apply min-h-screen;
+    background:
+      radial-gradient(1200px 480px at 10% -10%, var(--stack-glow-1), transparent 55%),
+      radial-gradient(900px 420px at 90% 0%, var(--stack-glow-2), transparent 50%),
+      var(--stack-page-base);
+  }
+
+  .stack-hero {
+    @apply relative overflow-hidden;
+    background: var(--stack-hero-gradient);
+  }
+
+  .stack-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(11, 12, 24, 0.12));
+    pointer-events: none;
+  }
+
+  .stack-toolbar {
+    @apply border-0 backdrop-blur-md p-4 sm:p-5;
+    border-radius: var(--stack-radius);
+    background: var(--stack-surface);
+    box-shadow: var(--stack-shadow);
+  }
+
+  .stack-card {
+    @apply relative h-full overflow-hidden border-0 cursor-pointer;
+    border-radius: var(--stack-radius);
+    background: var(--stack-surface);
+    box-shadow: var(--stack-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .stack-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--brand-primary) 35%, transparent);
+  }
+
+  .stack-card-accent {
+    @apply h-1.5 w-full;
+    background: var(--brand-gradient);
+  }
+
+  .stack-chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap;
+  }
+
+  .stack-chip-solid {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-white;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  }
+
+  .stack-chip-soft {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap;
+    color: var(--brand-primary);
+    background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  }
+
+  .stack-chip-muted {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-muted-foreground bg-muted;
+  }
+
+  .stack-chip-warm {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap;
+    color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  }
+
+  .stack-chip-tech {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-muted-foreground bg-muted border border-border;
+  }
+
+  .stack-metric {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs text-muted-foreground transition-colors;
+  }
+
+  .stack-metric-active {
+    color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  }
+
+  .stack-action {
+    @apply rounded-full font-medium;
+  }
+
+  .stack-action-primary {
+    @apply rounded-full font-medium text-white;
+    background: var(--brand-primary);
+  }
+
+  .stack-action-primary:hover {
+    filter: brightness(0.92);
+  }
+
+  .stack-action-ghost {
+    @apply rounded-full font-medium;
+    color: var(--brand-primary);
+  }
+
+  .stack-action-ghost:hover {
+    background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  }
+
+  .stack-panel {
+    @apply border-0 p-4 sm:p-5;
+    border-radius: var(--stack-radius);
+    background: var(--stack-surface);
+    box-shadow: var(--stack-shadow);
+  }
+
+  .stack-section-title {
+    @apply text-lg font-semibold tracking-tight text-foreground;
+  }
+
+  .stack-muted {
+    @apply text-xs text-muted-foreground;
+  }
+}

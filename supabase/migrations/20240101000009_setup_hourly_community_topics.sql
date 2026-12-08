@@ -1,0 +1,1 @@
+-- noop for local demo (pg_cron optional)

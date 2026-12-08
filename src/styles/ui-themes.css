@@ -1,0 +1,314 @@
+/* Multi-style UI themes via data-ui-theme on <html> */
+
+:root,
+html[data-ui-theme="modern"] {
+  --background: 0 0% 100%;
+  --foreground: 213 40% 12%;
+  --card: 210 25% 98%;
+  --card-foreground: 213 40% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 213 40% 12%;
+  --primary: 213 65% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 203 45% 96%;
+  --secondary-foreground: 213 65% 22%;
+  --muted: 210 25% 96%;
+  --muted-foreground: 215 16% 40%;
+  --accent: 203 64% 58%;
+  --accent-foreground: 0 0% 100%;
+  --border: 214 24% 90%;
+  --input: 214 24% 90%;
+  --ring: 213 65% 33%;
+  --radius: 0.9rem;
+
+  --brand-primary: #1e4b8c;
+  --brand-accent: #4fa3d9;
+  --brand-highlight: #f26a1b;
+  --brand-purple: 213 65% 33%;
+  --brand-pink: 203 64% 58%;
+  --brand-gold: 22 89% 53%;
+  --ai-primary: #1e4b8c;
+  --ai-accent: #4fa3d9;
+  --ai-surface: rgba(30, 75, 140, 0.05);
+  --ai-border: rgba(30, 75, 140, 0.2);
+
+  --ui-font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ui-font-weight: 300;
+  --stack-page-base: #f5f6f8;
+  --stack-glow-1: rgba(30, 75, 140, 0.08);
+  --stack-glow-2: rgba(242, 106, 27, 0.08);
+  --stack-hero-gradient: linear-gradient(120deg, #1e4b8c 0%, #2b6cb0 35%, #4fa3d9 70%, #f26a1b 100%);
+  --brand-gradient: linear-gradient(135deg, #1e4b8c 0%, #4fa3d9 50%, #f26a1b 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(30, 75, 140, 0.1) 0%,
+    rgba(79, 163, 217, 0.1) 50%,
+    rgba(242, 106, 27, 0.1) 100%
+  );
+  --stack-surface: rgba(255, 255, 255, 0.92);
+  --stack-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.35);
+  --stack-radius: 1.5rem;
+}
+
+/* 沉浸阅读 · Notion */
+html[data-ui-theme="reading"] {
+  --background: 40 33% 97%;
+  --foreground: 30 10% 22%;
+  --card: 40 30% 99%;
+  --card-foreground: 30 10% 22%;
+  --popover: 40 30% 99%;
+  --popover-foreground: 30 10% 22%;
+  --primary: 30 8% 24%;
+  --primary-foreground: 40 33% 97%;
+  --secondary: 36 22% 92%;
+  --secondary-foreground: 30 10% 22%;
+  --muted: 36 18% 93%;
+  --muted-foreground: 30 8% 42%;
+  --accent: 28 24% 48%;
+  --accent-foreground: 40 33% 97%;
+  --border: 36 16% 88%;
+  --input: 36 16% 88%;
+  --ring: 28 24% 48%;
+  --radius: 0.4rem;
+
+  --brand-primary: #3d3a34;
+  --brand-accent: #8b7355;
+  --brand-highlight: #c4a574;
+  --brand-purple: 30 8% 24%;
+  --brand-pink: 28 24% 48%;
+  --brand-gold: 36 40% 62%;
+  --ai-primary: #3d3a34;
+  --ai-accent: #8b7355;
+  --ai-surface: rgba(61, 58, 52, 0.04);
+  --ai-border: rgba(61, 58, 52, 0.16);
+
+  --ui-font: "Source Serif 4", "Georgia", "Times New Roman", serif;
+  --ui-font-weight: 400;
+  --stack-page-base: #fbf9f6;
+  --stack-glow-1: rgba(139, 115, 85, 0.06);
+  --stack-glow-2: rgba(61, 58, 52, 0.04);
+  --stack-hero-gradient: linear-gradient(120deg, #3d3a34 0%, #5c5346 45%, #8b7355 100%);
+  --brand-gradient: linear-gradient(135deg, #3d3a34 0%, #8b7355 55%, #c4a574 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(61, 58, 52, 0.08) 0%,
+    rgba(139, 115, 85, 0.08) 100%
+  );
+  --stack-surface: rgba(255, 252, 248, 0.95);
+  --stack-shadow: 0 8px 24px -16px rgba(61, 58, 52, 0.22);
+  --stack-radius: 0.75rem;
+}
+
+/* 技术文档 · GitBook */
+html[data-ui-theme="docs"] {
+  --background: 0 0% 100%;
+  --foreground: 230 25% 12%;
+  --card: 210 20% 98%;
+  --card-foreground: 230 25% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 25% 12%;
+  --primary: 18 96% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 16% 96%;
+  --secondary-foreground: 230 25% 18%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 10% 42%;
+  --accent: 230 25% 18%;
+  --accent-foreground: 0 0% 100%;
+  --border: 220 14% 90%;
+  --input: 220 14% 90%;
+  --ring: 18 96% 46%;
+  --radius: 0.5rem;
+
+  --brand-primary: #e85d04;
+  --brand-accent: #1a1a2e;
+  --brand-highlight: #ff8c42;
+  --brand-purple: 18 96% 46%;
+  --brand-pink: 230 25% 18%;
+  --brand-gold: 24 100% 63%;
+  --ai-primary: #e85d04;
+  --ai-accent: #1a1a2e;
+  --ai-surface: rgba(232, 93, 4, 0.06);
+  --ai-border: rgba(232, 93, 4, 0.22);
+
+  --ui-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ui-font-weight: 400;
+  --stack-page-base: #f8f9fa;
+  --stack-glow-1: rgba(232, 93, 4, 0.08);
+  --stack-glow-2: rgba(26, 26, 46, 0.05);
+  --stack-hero-gradient: linear-gradient(120deg, #1a1a2e 0%, #e85d04 55%, #ff8c42 100%);
+  --brand-gradient: linear-gradient(135deg, #e85d04 0%, #ff8c42 50%, #1a1a2e 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(232, 93, 4, 0.1) 0%,
+    rgba(26, 26, 46, 0.06) 100%
+  );
+  --stack-surface: #ffffff;
+  --stack-shadow: 0 1px 3px rgba(26, 26, 46, 0.08), 0 8px 24px -12px rgba(26, 26, 46, 0.12);
+  --stack-radius: 0.75rem;
+}
+
+/* 深色极客 · Vercel — charcoal layers, not pure black */
+html[data-ui-theme="geek"],
+html.dark {
+  --background: 240 6% 10%;
+  --foreground: 0 0% 93%;
+  --card: 240 5% 14%;
+  --card-foreground: 0 0% 95%;
+  --popover: 240 5% 13%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 211 100% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 4% 18%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 240 4% 18%;
+  --muted-foreground: 240 5% 64%;
+  --accent: 190 95% 48%;
+  --accent-foreground: 240 6% 10%;
+  --border: 240 4% 22%;
+  --input: 240 4% 20%;
+  --ring: 211 100% 52%;
+  --radius: 0.5rem;
+
+  --brand-primary: #0070f3;
+  --brand-accent: #29b8ff;
+  --brand-highlight: #8b5cf6;
+  --brand-purple: 211 100% 52%;
+  --brand-pink: 190 95% 48%;
+  --brand-gold: 258 90% 66%;
+  --ai-primary: #0070f3;
+  --ai-accent: #29b8ff;
+  --ai-surface: rgba(0, 112, 243, 0.14);
+  --ai-border: rgba(41, 184, 255, 0.28);
+
+  --ui-font: "Inter", "SF Mono", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-weight: 400;
+  --stack-page-base: #16171d;
+  --stack-glow-1: rgba(0, 112, 243, 0.16);
+  --stack-glow-2: rgba(139, 92, 246, 0.12);
+  --stack-hero-gradient: linear-gradient(120deg, #1a1b23 0%, #0b5fff 42%, #29b8ff 78%, #8b5cf6 100%);
+  --brand-gradient: linear-gradient(135deg, #0070f3 0%, #29b8ff 55%, #8b5cf6 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(0, 112, 243, 0.2) 0%,
+    rgba(41, 184, 255, 0.12) 50%,
+    rgba(139, 92, 246, 0.14) 100%
+  );
+  --stack-surface: rgba(32, 34, 42, 0.94);
+  --stack-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px -22px rgba(0, 0, 0, 0.55);
+  --stack-radius: 0.85rem;
+}
+
+/* 杂志排版 · Apple */
+html[data-ui-theme="magazine"] {
+  --background: 240 5% 96%;
+  --foreground: 240 6% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --primary: 240 6% 10%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 92%;
+  --secondary-foreground: 240 6% 10%;
+  --muted: 240 5% 92%;
+  --muted-foreground: 240 4% 46%;
+  --accent: 211 100% 50%;
+  --accent-foreground: 0 0% 100%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 240 6% 10%;
+  --radius: 1.25rem;
+
+  --brand-primary: #1d1d1f;
+  --brand-accent: #86868b;
+  --brand-highlight: #0071e3;
+  --brand-purple: 240 6% 10%;
+  --brand-pink: 240 4% 46%;
+  --brand-gold: 211 100% 50%;
+  --ai-primary: #1d1d1f;
+  --ai-accent: #0071e3;
+  --ai-surface: rgba(29, 29, 31, 0.04);
+  --ai-border: rgba(29, 29, 31, 0.12);
+
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --ui-font-weight: 400;
+  --stack-page-base: #f5f5f7;
+  --stack-glow-1: rgba(0, 113, 227, 0.06);
+  --stack-glow-2: rgba(29, 29, 31, 0.04);
+  --stack-hero-gradient: linear-gradient(120deg, #1d1d1f 0%, #434345 50%, #86868b 100%);
+  --brand-gradient: linear-gradient(135deg, #1d1d1f 0%, #434345 50%, #0071e3 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(29, 29, 31, 0.06) 0%,
+    rgba(0, 113, 227, 0.08) 100%
+  );
+  --stack-surface: rgba(255, 255, 255, 0.88);
+  --stack-shadow: 0 20px 50px -28px rgba(29, 29, 31, 0.28);
+  --stack-radius: 1.75rem;
+}
+
+/* 活力学习 · Duolingo */
+html[data-ui-theme="vibrant"] {
+  --background: 100 60% 97%;
+  --foreground: 150 30% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 150 30% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 150 30% 12%;
+  --primary: 92 98% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 48 100% 92%;
+  --secondary-foreground: 150 30% 16%;
+  --muted: 100 30% 94%;
+  --muted-foreground: 150 12% 38%;
+  --accent: 199 86% 54%;
+  --accent-foreground: 0 0% 100%;
+  --border: 100 25% 86%;
+  --input: 100 25% 86%;
+  --ring: 92 98% 40%;
+  --radius: 1.35rem;
+
+  --brand-primary: #58cc02;
+  --brand-accent: #1cb0f6;
+  --brand-highlight: #ffc800;
+  --brand-purple: 92 98% 40%;
+  --brand-pink: 199 86% 54%;
+  --brand-gold: 48 100% 50%;
+  --ai-primary: #58cc02;
+  --ai-accent: #1cb0f6;
+  --ai-surface: rgba(88, 204, 2, 0.08);
+  --ai-border: rgba(88, 204, 2, 0.28);
+
+  --ui-font: "Nunito", "Poppins", system-ui, sans-serif;
+  --ui-font-weight: 500;
+  --stack-page-base: #f0fff4;
+  --stack-glow-1: rgba(88, 204, 2, 0.14);
+  --stack-glow-2: rgba(255, 200, 0, 0.16);
+  --stack-hero-gradient: linear-gradient(120deg, #58cc02 0%, #1cb0f6 50%, #ffc800 100%);
+  --brand-gradient: linear-gradient(135deg, #58cc02 0%, #1cb0f6 50%, #ffc800 100%);
+  --brand-gradient-light: linear-gradient(
+    135deg,
+    rgba(88, 204, 2, 0.12) 0%,
+    rgba(28, 176, 246, 0.1) 50%,
+    rgba(255, 200, 0, 0.12) 100%
+  );
+  --stack-surface: rgba(255, 255, 255, 0.95);
+  --stack-shadow: 0 10px 0 rgba(88, 204, 2, 0.12), 0 14px 28px -16px rgba(15, 23, 42, 0.2);
+  --stack-radius: 1.75rem;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark,
+html[data-ui-theme="geek"] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--ui-font);
+  font-weight: var(--ui-font-weight, 400);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
