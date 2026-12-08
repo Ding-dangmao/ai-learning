@@ -30,13 +30,13 @@ If not installed, download from: https://ffmpeg.org/download.html
 Run the compression script from the project root:
 
 ```bash
-node scripts/compress-videos/compress.cjs
+node scripts/media/compress-videos/compress.cjs
 ```
 
 ### What It Does
 
 1. ✅ Finds all `.mp4` files in `public/videos/`
-2. ✅ Creates backups of originals in `scripts/compress-videos/backups/`
+2. ✅ Creates backups of originals in `scripts/media/compress-videos/backups/`
 3. ✅ Compresses each video using H.265 codec (typically 75-80% reduction)
 4. ✅ Replaces originals with compressed versions
 5. ✅ Reports compression results
@@ -50,7 +50,7 @@ Video Compression Script
 
 Found 5 video(s) to compress
 Video directory: <repo>/public/videos
-Backup directory: <repo>/scripts/compress-videos/backups
+Backup directory: <repo>/scripts/media/compress-videos/backups
 
 Processing: video1.mp4
   Original size: 8.54 MB
@@ -93,7 +93,7 @@ const cmd = `"${FFMPEG_PATH}" -i "${inputPath}" -vcodec libx265 -crf 28 -preset 
 If you need to restore the original uncompressed videos:
 
 ```bash
-# Copy backups from scripts/compress-videos/backups/
+# Copy backups from scripts/media/compress-videos/backups/
 # back to public/videos/
 ```
 

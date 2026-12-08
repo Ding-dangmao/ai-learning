@@ -61,17 +61,18 @@
 
 ## 3. 模块职责
 
+完整目录清单见 [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md)，这里只记录职责分工与不该放东西的地方。
+
 ### 3.1 前端（`src/`）
 
 | 目录 | 职责 |
 |---|---|
-| `pages/` | 路由页：首页/归档、登录注册、Projects、Community、BookLearning、Curriculum、Plan、Content、Assessment、Pricing、Profile、Capability、Share |
+| `pages/` | 路由页，一页一文件；布局类页面（`AuthPage`）不占路由 |
 | `components/content/` | 正文渲染主战场：display-modes、blocks（可运行代码、页内小测、交互可视化）、selection-ask、assessment |
-| `components/curriculum/` | 轨道导览、路线图、教学形态选择 |
-| `components/home/archive/` | 首页「档案」叙事段落与氛围组件 |
-| `utils/learning/` | 生成链路：`generateLearningPlan`、`generateStepContent(WithRetry)`、书籍切章、事件上报、配额、视觉化闸门 |
+| `components/ui/` | **仅此目录**放 shadcn 原子组件 |
+| `utils/learning/` | 生成链路：`generateLearningPlan`、`generateStepContent(WithRetry)`、书籍切章、事件上报、配额、视觉化闸门；纯逻辑不放 JSX |
 | `utils/curriculum/` | 轨道 API 与类型 |
-| `integrations/` | TOPC 当前用户、Supabase 客户端封装 |
+| `integrations/` | 三个后端客户端：`study-api`（业务）、`supabase`（PostgREST + 函数名常量）、`topc-auth`（登录态） |
 
 ### 3.2 BFF（`study-api/app/`）
 
@@ -95,7 +96,7 @@
 ### 3.3 其它
 
 - `services/code-sandbox/`：独立的执行沙箱（`/api/run`），只允许白名单语言与超时，不接入鉴权体系。
-- `supabase/functions/`：历史 Deno 实现，仅作参考，不再部署。
+- `archive/edge-functions/`：历史 Deno 实现，仅作参考，不再部署。
 - `supabase/migrations/`：表结构来源，生产通过 SQL 补丁/迁移执行。
 
 ## 4. 生成链路（要点）

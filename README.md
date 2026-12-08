@@ -26,10 +26,10 @@ study-api（FastAPI BFF，:3340）
 ```
 
 - 鉴权：BFF 把 token 转发到 BookGraph `GET /api/auth/me` 校验（`TOPC_AUTH_ME_URL`）。
-- **Supabase Edge Functions 已下线**，生成逻辑由 `study-api/app/edge_bridge.py` 承接；`supabase/functions/` 与 `supabase/migrations/` 保留为历史实现与建表来源。
+- **Supabase Edge Functions 已下线**，生成逻辑由 `study-api/app/edge_bridge.py` 承接；原 Edge 实现在 `archive/edge-functions/` 存档，`supabase/migrations/` 为建表来源。
 - 前端开发环境下 `/bg-api`、`/sb`、`/sandbox-api` 由 Vite 反代；生产由 nginx 反代（见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)）。
 
-详细的请求链路、模块划分与端口见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
+详细的请求链路、模块划分与端口见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)，完整目录清单见 [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md)。
 
 ---
 
@@ -72,15 +72,21 @@ study-api（FastAPI BFF，:3340）
 ## 目录
 
 ```text
-src/                    前端（路由、页面、组件、hooks、utils）
-study-api/              BFF：FastAPI 应用（auth / proxy / edge_bridge / bookgraph / llm …）
-services/code-sandbox/  文章内代码运行沙箱（FastAPI，:5010）
-supabase/               历史 Edge Functions + 数据库迁移（建表来源）
-curriculum/packs/       学习规划内容包（JSON，脚本导入）
-scripts/                课程包导入、Redis 概览同步、素材压缩等
-deploy/                 nginx 配置、SQL 补丁、启动脚本
-docs/                   架构 / 接口 / 开发 / 部署 / 专题文档
+src/                     前端：路由页、组件、hooks、utils
+study-api/               BFF：FastAPI 应用（auth / proxy / edge_bridge / bookgraph / llm …）
+services/code-sandbox/   文章内代码运行沙箱（FastAPI，:5010）
+supabase/migrations/     数据库迁移（建表来源，按序执行）
+curriculum/packs/        学习规划内容包（JSON，脚本导入）
+scripts/
+  curriculum/            课程包校验/导入/发布
+  media/                 视频素材压缩
+  maintenance/           一次性维护脚本（社区话题、心智模型、包体分析）
+deploy/                  nginx 配置、SQL 补丁
+archive/edge-functions/  已下线的 Supabase Edge 实现（仅存档，不部署）
+docs/                    架构 / 接口 / 开发 / 部署 / 专题文档
 ```
+
+完整结构（含 `src/` 与 `study-api/` 的内部划分）见 [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md)。
 
 ---
 
@@ -169,7 +175,8 @@ curl http://127.0.0.1:3340/health   # BFF
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 服务拓扑、端口、请求链路、目录职责、数据表来源 |
+| [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) | 目录清单：顶层划分、页面/组件分组、BFF 模块、脚本与归档 |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 服务拓扑、端口、请求链路、数据表来源 |
 | [`docs/API.md`](docs/API.md) | BFF 完整接口：鉴权、响应包、原生接口、`/pg/*` 透传、BookGraph 集成 |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | 本地开发、环境变量、代码约定、排查清单 |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Docker 部署、nginx、迁移、验证与回滚 |

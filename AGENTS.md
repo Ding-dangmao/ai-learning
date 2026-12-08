@@ -6,11 +6,11 @@ This file defines the specialist agent architecture for TOPC 全链路辅助学�
 
 | Agent | Domain | Key Files |
 |---|---|---|
-| `database-schema` | Supabase schema, RLS, migrations, generated types | `supabase/config.toml`, `supabase/migrations/`, `src/integrations/supabase/types.ts` |
+| `database-schema` | 数据库 schema、RLS、迁移、生成的类型 | `supabase/migrations/`, `src/integrations/supabase/types.ts` |
 | `auth-ui` | Auth pages, session context, auth forms | `src/pages/AuthPage.tsx`, `src/pages/SignIn.tsx`, `src/pages/SignUp.tsx`, `src/pages/SignUpSuccess.tsx`, `src/pages/ForgotPassword.tsx`, `src/components/auth/`, `src/hooks/auth/` |
-| `ai-generation` | Supabase Edge Functions, AI provider wrapper, prompts | `supabase/functions/generate-*/`, `supabase/functions/chat-tutor/`, `supabase/functions/_shared/ai-provider/` |
-| `media-generation` | Image + audio + realtime voice edge functions | `supabase/functions/generate-*-image/`, `supabase/functions/openai-tts/`, `supabase/functions/text-to-speech/`, `supabase/functions/realtime-speech/`, `supabase/functions/learning-modes-transform/` |
-| `api-client` | Supabase client, generated types, invocation helpers | `src/integrations/supabase/`, `src/lib/` |
+| `ai-generation` | BFF 生成逻辑、提示词、LLM 调用 | `study-api/app/edge_bridge.py`, `study-api/app/llm.py`, `study-api/app/teaching_contract.py` |
+| `media-generation` | 图像 / 语音 / 实时语音的生成实现 | `study-api/app/edge_bridge.py`（`_mental_model_images` / `_openai_tts` / `_realtime_speech`） |
+| `api-client` | 后端客户端、函数名常量、类型 | `src/integrations/study-api/`, `src/integrations/supabase/`, `src/lib/` |
 | `frontend-pages` | Top-level routes and page logic (except auth) | `src/pages/HomePage.tsx`, `src/pages/ProjectsPage.tsx`, `src/pages/Community.tsx`, `src/pages/PlanPage.tsx`, `src/pages/ContentPage.tsx`, `src/pages/AudioPage.tsx`, `src/pages/PodcastPage.tsx`, `src/pages/SettingsPage.tsx`, `src/pages/ProfilePage.tsx`, `src/pages/AdminGenerateTopics.tsx`, `src/pages/NotFound.tsx` |
 | `learning-domain` | Learning path / step / content generation UI + hooks | `src/components/learning/`, `src/components/content/`, `src/components/journey/`, `src/components/plan/`, `src/hooks/content/`, `src/hooks/journey/`, `src/hooks/learning-steps/`, `src/hooks/projects/`, `src/store/learningCommandStore.ts` |
 | `personalization` | Learning DNA, skill gaps, recommendations, insights | `src/components/personalization/`, `src/components/home/personalization/`, `src/contexts/PersonalizationDiscoveryContext.tsx`, `src/hooks/personalization/`, `src/hooks/recommendations/`, `src/hooks/analytics/` |
@@ -30,8 +30,8 @@ Changes to these files require coordination across multiple agents:
 - **`src/integrations/supabase/client.ts`** -- the singleton Supabase client. Reads env vars, no mutation from feature agents.
 - **`package.json`** -- dependencies shared across everything. Requires justification in PR.
 - **`src/App.tsx`** -- routing and top-level providers. Any new page must be registered here.
-- **`supabase/config.toml`** -- edge function registration and Supabase project config.
-- **`supabase/functions/_shared/`** -- shared Deno utilities (CORS, auth, AI provider, config). Shared by all edge function agents.
+- **`study-api/app/edge_bridge.py`** -- 生成函数注册表（`HANDLERS`）。新增函数名需与前端调用一致。
+- **`study-api/app/auth.py`** -- 鉴权依赖，所有需要登录态的 handler 依赖它。
 
 ## Feature Implementation Checklist
 
@@ -49,9 +49,9 @@ When adding a new feature, work through these domains in order:
 
 ### Adding a New Generation Endpoint
 
-1. `ai-generation` creates `supabase/functions/generate-<feature>/index.ts`
+1. `ai-generation` adds a handler in `study-api/app/edge_bridge.py` and registers it in `HANDLERS`
 2. `ai-generation` uses the shared AI provider: `import { createAIClient } from "../_shared/ai-provider/index.ts"`
-3. `ai-generation` registers the function in `supabase/config.toml` if it needs non-default settings
+3. 不需要额外注册：函数名就是 `/pg/functions/v1/<name>` 的路径
 4. `ai-generation` deploys with `npx supabase functions deploy generate-<feature>`
 5. `learning-domain` or `personalization` calls `supabase.functions.invoke("generate-<feature>", { body })` from the UI
 
@@ -75,7 +75,7 @@ Agents don't talk directly. They communicate through:
 - **Database schema** -- the shared contract in `src/integrations/supabase/types.ts`
 - **Routes** -- the shared contract in `src/App.tsx`
 - **Component APIs** -- TypeScript types at component boundaries
-- **Edge function contracts** -- typed request/response shapes in `supabase/functions/<name>/index.ts`
+- **生成函数契约** -- 请求/响应结构以 `study-api/app/edge_bridge.py` 的 handler 为准，接口文档 `docs/API.md`
 - **This file** -- when changing ownership or adding new agents
 
 ## New Agent Definition Process

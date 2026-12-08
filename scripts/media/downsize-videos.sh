@@ -6,11 +6,11 @@
 # Requirements: ffmpeg installed
 #
 # Usage:
-#   ./scripts/downsize-videos.sh [quality]
+#   ./scripts/media/downsize-videos.sh [quality]
 #
 # Quality options: high, medium (default), low
 
-VIDEOS_DIR="$(dirname "$0")/../public/videos"
+VIDEOS_DIR="$(dirname "$0")/../../public/videos"
 BACKUP_DIR="$VIDEOS_DIR/originals"
 QUALITY="${1:-medium}"
 
@@ -59,15 +59,13 @@ mkdir -p "$BACKUP_DIR"
 
 # Process each video file
 cd "$VIDEOS_DIR" || exit 1
+shopt -s nullglob
 
 total=0
 count=0
 
-for video in *.mp4 *.webm *.mov *.avi 2>/dev/null; do
-  # Skip if no videos found
-  [[ -e "$video" ]] || continue
-
-  # Skip if it's a directory
+for video in *.mp4 *.webm *.mov *.avi; do
+  # Skip non-regular files
   [[ -f "$video" ]] || continue
 
   total=$((total + 1))
@@ -81,11 +79,8 @@ fi
 echo "Found $total video file(s) to process"
 echo ""
 
-for video in *.mp4 *.webm *.mov *.avi 2>/dev/null; do
-  # Skip if no videos found
-  [[ -e "$video" ]] || continue
-
-  # Skip if it's a directory
+for video in *.mp4 *.webm *.mov *.avi; do
+  # Skip non-regular files
   [[ -f "$video" ]] || continue
 
   count=$((count + 1))

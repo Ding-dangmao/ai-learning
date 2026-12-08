@@ -11,7 +11,7 @@
  * - Run: npm install (to get required dependencies if any)
  *
  * Usage:
- *   node scripts/downsize-videos.js [quality]
+ *   node scripts/media/downsize-videos.js [quality]
  *
  * Quality options:
  *   - high: Better quality, larger file size (CRF 23, ~30-40% reduction)
@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Configuration
-const VIDEOS_DIR = path.join(__dirname, '../public/videos');
+const VIDEOS_DIR = path.join(__dirname, '../../public/videos');
 const BACKUP_DIR = path.join(VIDEOS_DIR, 'originals');
 
 // Quality presets (CRF: Constant Rate Factor - lower = better quality)

@@ -6,7 +6,8 @@
 
 | 文档 | 内容 |
 |---|---|
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | 服务拓扑、端口、请求链路、目录职责、数据表来源、关键模块 |
+| [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) | **目录清单**：顶层划分、`src/` 页面与组件分组、BFF 模块、脚本与归档说明 |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | 服务拓扑、端口、请求链路、数据表来源、关键设计决策 |
 | [`API.md`](API.md) | BFF 完整接口：鉴权、统一响应包、原生接口、`/pg/*` 透传、BookGraph 集成、前端调用清单 |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | 本地开发、环境变量矩阵、代码约定、常见问题排查 |
 | [`DEPLOYMENT.md`](DEPLOYMENT.md) | Docker compose 部署、nginx 反代、数据库迁移、验证与回滚 |

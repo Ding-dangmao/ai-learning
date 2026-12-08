@@ -66,5 +66,3 @@ venv/
 *.egg-info/
 .pytest_cache/
 
-# Deploy logs
-deploy/logs/

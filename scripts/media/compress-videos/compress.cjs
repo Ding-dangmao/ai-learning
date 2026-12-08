@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const FFMPEG_PATH = "C:\\ffmpeg\\ffmpeg-8.0-essentials_build\\bin\\ffmpeg.exe";
-const VIDEO_DIR = path.join(__dirname, "../../public/videos");
+const VIDEO_DIR = path.join(__dirname, "../../../public/videos");
 const BACKUP_DIR = path.join(__dirname, "backups");
 
 // Create backup directory if it doesn't exist

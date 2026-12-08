@@ -39,7 +39,7 @@ BOOKGRAPH_BRIDGE_KEY=<your-bridge-key>
 
 ## Edge Functions
 
-前端仍调用 `/study-api/pg/functions/v1/*`；**实际由 study-api `edge_bridge` 处理**（Supabase Edge 已下线，`supabase/functions/` 仅存档）。
+前端仍调用 `/study-api/pg/functions/v1/*`；**实际由 study-api `edge_bridge` 处理**（Supabase Edge 已下线，原 Deno 实现归档在 `archive/edge-functions/`）。
 
 - `sync-book-catalog` — 调 BookGraph `/api/bridge/catalog` + overview，写入 `book_learning_catalog`
 - `fetch-book-knowledge-pack`（`mode: pack | retrieve`）
