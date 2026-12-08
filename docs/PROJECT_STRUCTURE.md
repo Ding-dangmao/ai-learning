@@ -73,7 +73,7 @@ src/
 | `/profile` `/settings` `/capability` | `ProfilePage.tsx` `SettingsPage.tsx` `CapabilityMapPage.tsx` | 个人中心、能力图谱 |
 | `/admin/generate-topics` | `AdminGenerateTopics.tsx` | 管理端工具 |
 
-`AudioPage.tsx`、`PodcastPage.tsx`、`Index.tsx`、`AuthPage.tsx` 作为被复用页面/布局存在，不单独占路由。
+`AuthPage.tsx` 是登录/注册共用的布局组件，不单独占路由。
 
 ### `components/` 主要分组
 
@@ -82,7 +82,7 @@ src/
 | `content/` | 正文渲染主体，内部再分：`display-modes`（文本/对话/图片）、`blocks`（可运行代码、页内小测、交互可视化）、`selection-ask`（划词提问）、`assessment`、`deep-dive`、`questions`、`layout`、`loading`、`navigation`、`modals`、`ai-insights`、`margin-notes`、`audio`、`common` |
 | `home/` | 首页各段落；`home/archive/` 为「档案」页的叙事组件 |
 | `ui/` | shadcn/ui 原子组件（仅此目录允许放通用原子件） |
-| `audio/`、`audio-page/`、`podcast/`、`presentation/` | 播放器、整条路径音频、播客与演示模式 |
+| `audio/`、`presentation/` | 语音对话浮层、演示模式 |
 | `curriculum/` | 轨道导览、路线图、教学形态选择 |
 | `journey/` | 建路径向导 |
 | `plan/`、`learning/`、`learning-command-center/` | 规划页、课时页、命令面板 |

@@ -46,7 +46,7 @@ study-api（FastAPI BFF，:3340）
 | 书籍学习 | `/book-learning` | 从 BookGraph 同步书目，按 TOC 切模块，按知识包生成 |
 | 学习规划（课程包） | `/curriculum`、`/curriculum/:trackId` | 管理员编排节点 + 前置，按 pedagogy 形态生成 |
 | 能力图谱 | `/capability` | 掌握度、技能差距 |
-| 音频 / 播客 / 演示 | `/content` 内切换 | TTS 朗读、整条路径音频、播客与演示模式 |
+| 音频 / 演示 | `/content` 内切换 | TTS 朗读、「音频」模式、演示模式 |
 | 社区 | `/community` | 每日公开学习路径流 |
 | 分享 | `/s/:token` | 整条路径只读分享（含图片代理） |
 | 订阅 | `/pricing` | 每日文章/追问配额分档 |
