@@ -201,7 +201,14 @@ curl http://127.0.0.1:3340/health   # BFF
 
 [MIT](LICENSE) © 2026 ai-learning
 
-第三方依赖的许可见各自包声明：
+---
 
-- UI：shadcn/ui、Radix UI；图表：Recharts
+## 致谢
+
+**界面**：本项目的 UI 界面基于 [LearnFlow](https://github.com/Enterprise-DNA-OS/ai-learning-path-generator)（[Enterprise DNA](https://www.enterprisedna.co)，MIT 许可）的开源前端改造而来 —— 页面结构、组件组织、视觉风格与大量交互细节沿用其设计，本仓库在此基础上重构了后端形态、生成链路与内容层。谨向原作者致谢。
+
+其它依赖：
+
+- UI 组件：shadcn/ui、Radix UI
+- 图标 / 动画 / 图表：Lucide、Framer Motion、Recharts
 - 书籍解析与知识图谱：BookGraph（MinerU / Docling-Graph / PostgreSQL）
