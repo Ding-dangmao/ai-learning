@@ -27,13 +27,11 @@ import {
   isArchiveAudioReady,
   onArchiveAudioReady,
 } from "@/hooks/home/archiveAudioCore";
-import { useI18n } from "@/i18n";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 const HomePage = () => {
   const navigate = useNavigate();
   const { user, session, loading: authLoading } = useAuth();
-  const { t } = useI18n();
   const [showJourneyWizard, setShowJourneyWizard] = useState(false);
   const [initialTopic, setInitialTopic] = useState<string | undefined>(undefined);
   const descent = useHomePullDescent(true, {
@@ -120,31 +118,31 @@ const HomePage = () => {
     >
       {!hideChrome ? <MainNav /> : null}
       <main className="flex-1">
-        <div className="px-4 sm:px-6 lg:px-8 xl:px-10 pt-4">
-          <div
-            role="note"
-            className={
-              themed
-                ? "mx-auto max-w-[1600px] rounded-2xl border px-4 py-3 text-center text-sm sm:text-base transition-colors duration-1000 ease-out"
-                : "mx-auto max-w-[1600px] rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-center text-sm sm:text-base text-primary transition-colors duration-1000 ease-out"
-            }
-            style={
-              themed
-                ? {
-                    borderColor: `${descent.theme.accent}55`,
-                    background: descent.theme.paper,
-                    color: descent.theme.fg,
-                  }
-                : undefined
-            }
-          >
-            {descent.progress >= 0.55
-              ? "你的学习痕迹会被妥善保管。非常妥善。极其妥善。"
-              : descent.progress >= 0.28
-                ? "你的学习痕迹会被妥善保管。"
-                : t.hero.privateNotice}
+        {descent.progress >= 0.28 && (
+          <div className="px-4 sm:px-6 lg:px-8 xl:px-10 pt-4">
+            <div
+              role="note"
+              className={
+                themed
+                  ? "mx-auto max-w-[1600px] rounded-2xl border px-4 py-3 text-center text-sm sm:text-base transition-colors duration-1000 ease-out"
+                  : "mx-auto max-w-[1600px] rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-center text-sm sm:text-base text-primary transition-colors duration-1000 ease-out"
+              }
+              style={
+                themed
+                  ? {
+                      borderColor: `${descent.theme.accent}55`,
+                      background: descent.theme.paper,
+                      color: descent.theme.fg,
+                    }
+                  : undefined
+              }
+            >
+              {descent.progress >= 0.55
+                ? "你的学习痕迹会被妥善保管。非常妥善。极其妥善。"
+                : "你的学习痕迹会被妥善保管。"}
+            </div>
           </div>
-        </div>
+        )}
         <HeroSection onStartLearning={handleStartLearning} />
         {shouldShowPersonalization && (
           <ErrorBoundary>

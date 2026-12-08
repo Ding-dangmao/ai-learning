@@ -208,8 +208,6 @@ const en = {
     personalizedDesc: 'Learning paths tailored to your goals',
     flexible: 'Flexible',
     flexibleDesc: 'Learn at your pace, anytime',
-    privateNotice:
-      'This is a private club project — do not use externally. Learning is guided by efficiency first and multi-dimensional expansion.',
   },
   features: {
     titlePrefix: 'Why Choose',

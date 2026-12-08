@@ -202,8 +202,6 @@ const zh: Dictionary = {
     personalizedDesc: '路径围绕你的目标定制',
     flexible: '灵活自由',
     flexibleDesc: '按自己的节奏随时学习',
-    privateNotice:
-      '此项目为社团私人项目，切勿外用；学习主导思想为效率至上与多维度拓展。',
   },
   features: {
     titlePrefix: '为什么选择',
